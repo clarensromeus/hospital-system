@@ -18,6 +18,7 @@ const AddNewDoctor = () => {
   const [doctorDepartment, setDoctorDepartment] = useState("");
   const [docAvatar, setDocAvatar] = useState("");
   const [docAvatarPreview, setDocAvatarPreview] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const navigateTo = useNavigate();
 
@@ -45,6 +46,7 @@ const AddNewDoctor = () => {
 
   const handleAddNewDoctor = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       const formData = new FormData();
       formData.append("firstName", firstName);
@@ -74,9 +76,11 @@ const AddNewDoctor = () => {
           setDob("");
           setGender("");
           setPassword("");
+          setLoading(false);
         });
     } catch (error) {
       toast.error(error.response.data.message);
+      setLoading(false);
     }
   };
 
@@ -165,7 +169,9 @@ const AddNewDoctor = () => {
                   );
                 })}
               </select>
-              <button type="submit">Register New Doctor</button>
+              <button type="submit" disabled={loading}>
+                {loading ? "Registering..." : "Register New Doctor"}
+              </button>
             </div>
           </div>
         </form>

@@ -15,12 +15,14 @@ const Register = () => {
   const [dob, setDob] = useState("");
   const [gender, setGender] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false)
 
   const navigateTo = useNavigate();
 
   const handleRegistration = async (e) => {
     e.preventDefault();
     try {
+      setLoading(true)
       await axios
         .post(
           "http://localhost:4000/api/v1/user/patient/register",
@@ -42,9 +44,11 @@ const Register = () => {
           setDob("");
           setGender("");
           setPassword("");
+          setLoading(false)
         });
     } catch (error) {
       toast.error(error.response.data.message);
+      setLoading(true)
     }
   };
 
@@ -58,8 +62,8 @@ const Register = () => {
         <h2>Sign Up</h2>
         <p>Please Sign Up To Continue</p>
         <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat culpa
-          voluptas expedita itaque ex, totam ad quod error?
+          With Zeecare your healthcare is at good hands, just join us
+          and you will see how good and awesome our doctors treat you
         </p>
         <form onSubmit={handleRegistration}>
           <div>

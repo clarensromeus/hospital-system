@@ -1,6 +1,5 @@
 import express from "express";
 import { dbConnection } from "./database/dbConnection.js";
-import { config } from "dotenv";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import fileUpload from "express-fileupload";
@@ -8,9 +7,12 @@ import { errorMiddleware } from "./middlewares/error.js";
 import messageRouter from "./router/messageRouter.js";
 import userRouter from "./router/userRouter.js";
 import appointmentRouter from "./router/appointmentRouter.js";
+import dotenv from "dotenv"
+dotenv.config();
 
 const app = express();
-config({ path: "./config.env" });
+
+
 
 app.use(
   cors({

@@ -2,6 +2,8 @@ import { User } from "../models/userSchema.js";
 import { catchAsyncErrors } from "./catchAsyncErrors.js";
 import ErrorHandler from "./error.js";
 import jwt from "jsonwebtoken";
+import {config} from "dotenv"
+config();
 
 // Middleware to authenticate dashboard users
 export const isAdminAuthenticated = catchAsyncErrors(
